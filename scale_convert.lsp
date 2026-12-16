@@ -1,0 +1,16 @@
+;; Scale selected entities by a user-entered positive factor.
+(defun c:SCALECALC (/ ss base factor)
+  (princ "\nSelect objects to scale: ")
+  (setq ss (ssget))
+  (if ss (setq base (getpoint "\nScale base point: ")))
+  (if (and ss base) (setq factor (getreal "\nScale factor (>0): ")))
+  (if (and ss base factor (> factor 0.0))
+    (progn
+      (princ (strcat "\nScaled lengths multiply by " (rtos factor 2 4)
+        "; areas multiply by " (rtos (* factor factor) 2 4)
+        "; volumes multiply by " (rtos (* factor factor factor) 2 4)))
+      (command "_.SCALE" ss "" base factor)
+    )
+    (if (and factor (<= factor 0.0)) (princ "\nScale factor must be positive.")))
+  (princ))
+(princ "\nLoaded SCALECALC. Type SCALECALC to calculate and scale.") (princ)
